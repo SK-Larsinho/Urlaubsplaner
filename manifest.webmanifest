@@ -1,0 +1,10 @@
+{
+  "name": "Urlaubsplaner Kristen",
+  "short_name": "Urlaub",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f7",
+  "theme_color": "#0b6e7f",
+  "lang": "de",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

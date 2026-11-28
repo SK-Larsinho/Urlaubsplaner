@@ -1,0 +1,106 @@
+/* Layout: one column of trip "boarding passes"; each trip opens into a comparison board of offers, deadlines and look-back */
+:root{
+  --bg:#f3f6f7; --surface:#ffffff; --ink:#0f2a33; --muted:#5b7079; --line:#d6e0e3;
+  --sea:#0b6e7f; --sea-soft:#dcefF2; --sun:#e8a317; --ok:#2f8f5b; --warn:#c07a0a; --bad:#c2453c;
+  --ok-bg:#e3f3ea; --warn-bg:#fbf0dc; --bad-bg:#f8e3e1;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1a1f; --surface:#132730; --ink:#e4eef0; --muted:#93a9b0; --line:#25414b;
+  --sea:#4fb8c8; --sea-soft:#183a43; --sun:#f0b840; --ok:#5cc489; --warn:#e9a83a; --bad:#ef7d72;
+  --ok-bg:#163428; --warn-bg:#3a2d12; --bad-bg:#3d1e1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1a1f; --surface:#132730; --ink:#e4eef0; --muted:#93a9b0; --line:#25414b;
+  --sea:#4fb8c8; --sea-soft:#183a43; --sun:#f0b840; --ok:#5cc489; --warn:#e9a83a; --bad:#ef7d72;
+  --ok-bg:#163428; --warn-bg:#3a2d12; --bad-bg:#3d1e1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:30px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:21px;font-weight:700}
+h3{font-size:16px;font-weight:600}
+.sub{color:var(--muted);margin:4px 0 0}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+header{display:flex;flex-direction:column;gap:4px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.note{background:var(--sea-soft);border-radius:10px;padding:10px 14px;font-size:14px}
+.note[data-kind="warn"]{background:var(--warn-bg)}
+/* trip pass */
+.pass{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1fr auto;overflow:hidden}
+.pass-main{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pass-stub{border-left:2px dashed var(--line);padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:130px;text-align:right}
+.pass-stub .big{font-family:var(--f-display);font-size:24px;font-weight:800}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-weight:600}
+.status{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
+.status[data-s="gebucht"]{background:var(--ok-bg);color:var(--ok)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--sea);background:var(--sea);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--sea)}
+.btn.small{padding:4px 10px;font-size:13px}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+/* offers */
+.offers{display:flex;flex-direction:column;gap:12px}
+.offer{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.offer-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.offer-top>div{min-width:0}
+.price{text-align:right}
+.price .big{font-family:var(--f-display);font-size:22px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chip[data-v="ok"]{background:var(--ok-bg);border-color:transparent;color:var(--ok)}
+.chip[data-v="warn"]{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
+.chip[data-v="bad"]{background:var(--bad-bg);border-color:transparent;color:var(--bad)}
+.fit{font-weight:700;font-size:13px}
+.votes{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.stars button{font-size:18px;line-height:1;background:none;border:0;padding:0 1px;cursor:pointer;color:var(--line)}
+.stars button[data-on="1"]{color:var(--sun)}
+.offer a{color:var(--sea);overflow-wrap:anywhere}
+/* forms */
+form.panel{background:var(--surface);border:1px solid var(--sea);border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+form.panel .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+label.check{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+label.check input{width:auto}
+/* milestones & history */
+.list{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 16px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .date{font-weight:600;white-space:nowrap}
+.item[data-due="over"] .date{color:var(--bad)}
+.item[data-due="soon"] .date{color:var(--warn)}
+.item[data-done="1"]{opacity:.55}
+.item[data-done="1"] .t{text-decoration:line-through}
+.hist{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+td.r,th.r{text-align:right}
+.empty{padding:22px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+@media (max-width:520px){.pass{grid-template-columns:1fr}.pass-stub{border-left:0;border-top:2px dashed var(--line);text-align:left}h1{font-size:25px}}
+@media (prefers-reduced-motion:no-preference){.offer,.pass{transition:border-color .15s}.offer:hover{border-color:var(--sea)}}
+
+/* --- Ergänzungen eigenständige App --- */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(48px,env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.who{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.offer[data-fav="1"]{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun) inset}
+.fav{font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted)}
+.fav[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#1b1300}
+.favtag{font-size:12px;font-weight:700;color:var(--sun);letter-spacing:.04em;text-transform:uppercase}
+.chip[data-v="info"]{background:var(--sea-soft);border-color:transparent;color:var(--sea)}
+.login{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:440px}
+#trip-pick{width:auto;max-width:100%}
+button,a,input,select{touch-action:manipulation}
+@media (max-width:520px){.price{text-align:left}.offer-top{flex-direction:column;gap:4px}.btn.small{padding:7px 12px}.stars button{font-size:24px;padding:0 3px}}
