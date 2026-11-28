@@ -1,0 +1,389 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Urlaubsplaner Kristen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column of trip "boarding passes"; each trip opens into a comparison board of offers, deadlines and look-back */
+:root{
+  --bg:#f3f6f7; --surface:#ffffff; --ink:#0f2a33; --muted:#5b7079; --line:#d6e0e3;
+  --sea:#0b6e7f; --sea-soft:#dcefF2; --sun:#e8a317; --ok:#2f8f5b; --warn:#c07a0a; --bad:#c2453c;
+  --ok-bg:#e3f3ea; --warn-bg:#fbf0dc; --bad-bg:#f8e3e1;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1a1f; --surface:#132730; --ink:#e4eef0; --muted:#93a9b0; --line:#25414b;
+  --sea:#4fb8c8; --sea-soft:#183a43; --sun:#f0b840; --ok:#5cc489; --warn:#e9a83a; --bad:#ef7d72;
+  --ok-bg:#163428; --warn-bg:#3a2d12; --bad-bg:#3d1e1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1a1f; --surface:#132730; --ink:#e4eef0; --muted:#93a9b0; --line:#25414b;
+  --sea:#4fb8c8; --sea-soft:#183a43; --sun:#f0b840; --ok:#5cc489; --warn:#e9a83a; --bad:#ef7d72;
+  --ok-bg:#163428; --warn-bg:#3a2d12; --bad-bg:#3d1e1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:30px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:21px;font-weight:700}
+h3{font-size:16px;font-weight:600}
+.sub{color:var(--muted);margin:4px 0 0}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+header{display:flex;flex-direction:column;gap:4px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.note{background:var(--sea-soft);border-radius:10px;padding:10px 14px;font-size:14px}
+.note[data-kind="warn"]{background:var(--warn-bg)}
+/* trip pass */
+.pass{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1fr auto;overflow:hidden}
+.pass-main{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pass-stub{border-left:2px dashed var(--line);padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:130px;text-align:right}
+.pass-stub .big{font-family:var(--f-display);font-size:24px;font-weight:800}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-weight:600}
+.status{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
+.status[data-s="gebucht"]{background:var(--ok-bg);color:var(--ok)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--sea);background:var(--sea);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--sea)}
+.btn.small{padding:4px 10px;font-size:13px}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+/* offers */
+.offers{display:flex;flex-direction:column;gap:12px}
+.offer{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.offer-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.offer-top>div{min-width:0}
+.price{text-align:right}
+.price .big{font-family:var(--f-display);font-size:22px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chip[data-v="ok"]{background:var(--ok-bg);border-color:transparent;color:var(--ok)}
+.chip[data-v="warn"]{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
+.chip[data-v="bad"]{background:var(--bad-bg);border-color:transparent;color:var(--bad)}
+.fit{font-weight:700;font-size:13px}
+.votes{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.stars button{font-size:18px;line-height:1;background:none;border:0;padding:0 1px;cursor:pointer;color:var(--line)}
+.stars button[data-on="1"]{color:var(--sun)}
+.offer a{color:var(--sea);overflow-wrap:anywhere}
+/* forms */
+form.panel{background:var(--surface);border:1px solid var(--sea);border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+form.panel .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+label.check{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+label.check input{width:auto}
+/* milestones & history */
+.list{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 16px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .date{font-weight:600;white-space:nowrap}
+.item[data-due="over"] .date{color:var(--bad)}
+.item[data-due="soon"] .date{color:var(--warn)}
+.item[data-done="1"]{opacity:.55}
+.item[data-done="1"] .t{text-decoration:line-through}
+.hist{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+td.r,th.r{text-align:right}
+.empty{padding:22px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+@media (max-width:520px){.pass{grid-template-columns:1fr}.pass-stub{border-left:0;border-top:2px dashed var(--line);text-align:left}h1{font-size:25px}}
+@media (prefers-reduced-motion:no-preference){.offer,.pass{transition:border-color .15s}.offer:hover{border-color:var(--sea)}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="lbl">Simon · Regina · Lars</div>
+    <h1>Urlaubsplaner</h1>
+    <p class="sub">Reisen planen, Angebote vergleichen, Fristen im Blick.</p>
+  </header>
+  <nav id="nav" aria-label="Bereiche">
+    <button data-view="reisen">Reisen</button>
+    <button data-view="vergleich">Vergleich</button>
+    <button data-view="fristen">Fristen</button>
+    <button data-view="rueckblick">Rückblick</button>
+  </nav>
+  <div id="status" class="note" hidden></div>
+  <main id="view"><div class="empty">Lade eure Reisen …</div></main>
+</div>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "text") e.textContent = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+};
+const eur = n => (n == null || n === "" || isNaN(n)) ? "–" : new Intl.NumberFormat("de-DE", {style:"currency", currency:"EUR", maximumFractionDigits:0}).format(n);
+const fmtD = s => { if (!s) return "–"; const d = new Date(s + "T12:00:00"); return d.toLocaleDateString("de-DE", {day:"2-digit", month:"2-digit", year:"numeric"}); };
+const today = () => new Date().toISOString().slice(0,10);
+const daysUntil = s => Math.round((new Date(s + "T12:00:00") - new Date(today() + "T12:00:00")) / 864e5);
+
+const BOARD = {AI:"All Inclusive", HP:"Halbpension", VP:"Vollpension", F:"Frühstück", UF:"ohne Verpflegung"};
+const GYM = {frei:"Gym mit Freihanteln", hotel:"Gym im Hotel (klein)", fuss:"Gym fußläufig", keins:"kein Gym"};
+const KIDS = ["kaum", "etwas", "gut", "top"];
+
+const state = { trips: [], options: [], milestones: [], history: [], me: null, user: null, db: null, view: "reisen", trip: null, editing: null, canWrite: true, loaded: {} };
+
+/* ---------- fit check (Simons Kriterien) ---------- */
+function fit(o, t) {
+  const c = [];
+  const b = o.board;
+  c.push(b === "AI" || b === "HP" || b === "VP" ? ["ok", BOARD[b]] : b ? ["bad", BOARD[b] || b] : ["warn", "Verpflegung ?"]);
+  c.push(o.gym === "frei" ? ["ok", GYM.frei] : o.gym === "fuss" ? ["ok", GYM.fuss] : o.gym === "hotel" ? ["warn", GYM.hotel] : o.gym === "keins" ? ["bad", GYM.keins] : ["warn", "Gym ?"]);
+  const k = Number(o.kids);
+  c.push(o.kids == null || o.kids === "" ? ["warn", "Kinder ?"] : k >= 2 ? ["ok", "Für Lars: " + KIDS[k]] : ["bad", "Für Lars: " + KIDS[k]]);
+  c.push(o.familyRoom ? ["ok", "Familienzimmer"] : ["warn", "Familienzimmer ?"]);
+  if (t) {
+    const n = Number(o.nights);
+    if (n) c.push(n >= (t.nightsMin || 0) && n <= (t.nightsMax || 99) ? ["ok", n + " Nächte"] : ["warn", n + " Nächte"]);
+    if (o.price && t.budget) { const r = o.price / t.budget; c.push(r <= 1 ? ["ok", "im Budget"] : r <= 1.1 ? ["warn", "+" + eur(o.price - t.budget) + " über Budget"] : ["bad", "+" + eur(o.price - t.budget) + " über Budget"]); }
+  }
+  if (o.flightH) c.push(o.flightH <= 5 ? ["ok", "Flug " + String(o.flightH).replace(".", ",") + " h"] : ["warn", "Flug " + String(o.flightH).replace(".", ",") + " h"]);
+  const score = c.reduce((s, [v]) => s + (v === "ok" ? 2 : v === "warn" ? 1 : 0), 0);
+  return { chips: c, score, max: c.length * 2 };
+}
+
+/* ---------- db ---------- */
+function setStatus(msg, kind) { const s = $("#status"); s.hidden = !msg; s.textContent = msg || ""; if (kind) s.dataset.kind = kind; else delete s.dataset.kind; }
+async function save(coll, id, data) {
+  if (!state.db) { setStatus("Speichern geht gerade nicht: Die Datenbank ist nicht erreichbar.", "warn"); return false; }
+  try { await state.db.collection(coll).doc(id).set(data); return true; }
+  catch (e) {
+    if (e && e.code === "invalid_argument") { state.canWrite = false; setStatus("Du kannst hier nur lesen. Bitte Simon, dich als Mitwirkende/n einzuladen.", "warn"); render(); }
+    else setStatus("Nicht gespeichert: " + (e && e.message || "unbekannter Fehler") + ". Bitte nochmal versuchen.", "warn");
+    return false;
+  }
+}
+async function remove(coll, id) { if (!state.db) return; try { await state.db.collection(coll).doc(id).delete(); } catch (e) { setStatus("Löschen hat nicht geklappt: " + (e && e.message || ""), "warn"); } }
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------- render ---------- */
+function render() {
+  for (const b of document.querySelectorAll("#nav button")) b.setAttribute("aria-pressed", b.dataset.view === state.view ? "true" : "false");
+  const v = $("#view"); v.replaceChildren();
+  const views = { reisen: renderTrips, vergleich: renderCompare, fristen: renderMilestones, rueckblick: renderHistory };
+  v.append(views[state.view]());
+}
+const tripsSorted = () => [...state.trips].sort((a, b) => (a.start || "").localeCompare(b.start || ""));
+const curTrip = () => state.trips.find(t => t.id === state.trip) || tripsSorted()[0];
+
+function nextMilestone(tid) {
+  return state.milestones.filter(m => m.tripId === tid && !m.done).sort((a, b) => (a.date || "9").localeCompare(b.date || "9"))[0];
+}
+function renderTrips() {
+  const box = el("div", {class:"offers"});
+  if (!state.loaded.trips) return el("div", {class:"empty"}, "Lade eure Reisen …");
+  if (!state.trips.length) box.append(el("div", {class:"empty"}, "Noch keine Reise angelegt. Lege die erste an, z. B. „Pfingsten 2027“."));
+  for (const t of tripsSorted()) {
+    const opts = state.options.filter(o => o.tripId === t.id);
+    const best = opts.map(o => ({o, f: fit(o, t)})).sort((a, b) => b.f.score - a.f.score)[0];
+    const nm = nextMilestone(t.id);
+    const d = t.start ? daysUntil(t.start) : null;
+    box.append(el("article", {class:"pass"},
+      el("div", {class:"pass-main"},
+        el("div", {class:"row"}, el("h2", {text:t.name}), el("span", {class:"status", "data-s":t.status || "ideen", text:({ideen:"Ideen sammeln", angebote:"Angebote vergleichen", gebucht:"Gebucht"})[t.status || "ideen"]})),
+        el("div", {class:"facts num"},
+          el("div", {}, el("span", {class:"lbl", text:"Zeitraum"}), el("b", {text:fmtD(t.start) + " – " + fmtD(t.end)})),
+          el("div", {}, el("span", {class:"lbl", text:"Dauer"}), el("b", {text:(t.nightsMin || "?") + "–" + (t.nightsMax || "?") + " Nächte"})),
+          el("div", {}, el("span", {class:"lbl", text:"Budget"}), el("b", {text:eur(t.budget)})),
+          el("div", {}, el("span", {class:"lbl", text:"Angebote"}), el("b", {text:String(opts.length)}))),
+        nm ? el("div", {class:"note", "data-kind": nm.date && daysUntil(nm.date) <= 14 ? "warn" : null}, el("b", {text:"Nächste Frist: "}), (nm.date ? fmtD(nm.date) + " · " : "") + nm.title) : null,
+        best ? el("div", {class:"sub"}, "Beste Passung bisher: ", el("b", {text:best.o.hotel}), " (" + best.f.score + "/" + best.f.max + ")") : null,
+        t.notes ? el("div", {class:"sub", text:t.notes}) : null,
+        el("div", {class:"row"},
+          el("button", {class:"btn small", onclick:() => { state.trip = t.id; go("vergleich"); }}, "Angebote ansehen"),
+          state.canWrite ? el("button", {class:"btn small ghost", onclick:() => { state.editing = {kind:"trip", data:t}; render(); }}, "Bearbeiten") : null)),
+      el("div", {class:"pass-stub"},
+        el("span", {class:"lbl", text: d == null ? "" : d >= 0 ? "noch" : "vorbei"}),
+        el("span", {class:"big num", text: d == null ? "–" : Math.abs(d)}),
+        el("span", {class:"sub", text:"Tage"}))));
+  }
+  if (state.editing && state.editing.kind === "trip") box.append(tripForm(state.editing.data));
+  else if (state.canWrite) box.append(el("div", {}, el("button", {class:"btn ghost", onclick:() => { state.editing = {kind:"trip", data:{}}; render(); }}, "+ Reise anlegen")));
+  return box;
+}
+function field(lbl, name, val, type = "text", extra = {}) {
+  return el("label", {class: extra.full ? "full" : null}, lbl, el("input", {id:"f-" + name, name, type, value: val ?? "", step: extra.step, placeholder: extra.ph}));
+}
+function select(lbl, name, val, opts) {
+  const s = el("select", {id:"f-" + name, name}, el("option", {value:"", text:"–"}), ...Object.entries(opts).map(([k, v]) => el("option", {value:k, text:v})));
+  s.value = val ?? ""; return el("label", {}, lbl, s);
+}
+function tripForm(t) {
+  const f = el("form", {class:"panel"},
+    el("h3", {class:"full", text: t.id ? "Reise bearbeiten" : "Neue Reise"}),
+    field("Name", "name", t.name, "text", {full:true, ph:"z. B. Pfingsten 2027"}),
+    field("Frühester Abflug", "start", t.start, "date"), field("Spätester Rückflug", "end", t.end, "date"),
+    field("Nächte min.", "nightsMin", t.nightsMin, "number"), field("Nächte max.", "nightsMax", t.nightsMax, "number"),
+    field("Budget gesamt (€)", "budget", t.budget, "number"),
+    select("Status", "status", t.status, {ideen:"Ideen sammeln", angebote:"Angebote vergleichen", gebucht:"Gebucht"}),
+    el("label", {class:"full"}, "Notizen", el("textarea", {id:"f-notes", name:"notes", rows:"2"}, t.notes || "")),
+    el("div", {class:"row full"}, el("button", {class:"btn", type:"submit"}, "Speichern"), el("button", {class:"btn ghost", type:"button", onclick:() => { state.editing = null; render(); }}, "Abbrechen"),
+      t.id ? el("button", {class:"btn danger", type:"button", onclick:async () => { await remove("trips", t.id); state.editing = null; render(); }}, "Reise löschen") : null));
+  f.addEventListener("submit", async e => {
+    e.preventDefault(); const fd = new FormData(f);
+    const data = {...t, name: fd.get("name") || "Neue Reise", start: fd.get("start"), end: fd.get("end"), nightsMin: Number(fd.get("nightsMin")) || null, nightsMax: Number(fd.get("nightsMax")) || null, budget: Number(fd.get("budget")) || null, status: fd.get("status") || "ideen", notes: fd.get("notes") || ""};
+    const id = t.id || newId("t"); delete data.id;
+    if (await save("trips", id, data)) { state.editing = null; render(); }
+  });
+  return f;
+}
+
+function tripPicker() {
+  const s = el("select", {id:"trip-pick", "aria-label":"Reise wählen", onchange: e => { state.trip = e.target.value; render(); }}, ...tripsSorted().map(t => el("option", {value:t.id, text:t.name})));
+  const ct = curTrip(); if (ct) s.value = ct.id; return s;
+}
+function renderCompare() {
+  const box = el("div", {class:"offers"});
+  const t = curTrip();
+  if (!t) return el("div", {class:"empty"}, "Lege zuerst unter „Reisen“ eine Reise an.");
+  box.append(el("div", {class:"row"}, tripPicker(), el("span", {class:"sub num", text: "Budget " + eur(t.budget) + " · " + (t.nightsMin || "?") + "–" + (t.nightsMax || "?") + " Nächte"})));
+  const opts = state.options.filter(o => o.tripId === t.id).map(o => ({o, f: fit(o, t)})).sort((a, b) => b.f.score - a.f.score || (a.o.price || 9e9) - (b.o.price || 9e9));
+  if (!opts.length) box.append(el("div", {class:"empty"}, "Noch keine Angebote für " + t.name + ". Trag ein Angebot vom Reisebüro ein oder lass Robin welche suchen."));
+  for (const {o, f} of opts) box.append(offerCard(o, f, t));
+  if (state.editing && state.editing.kind === "offer") box.append(offerForm(state.editing.data, t));
+  else if (state.canWrite) box.append(el("div", {}, el("button", {class:"btn ghost", onclick:() => { state.editing = {kind:"offer", data:{tripId:t.id}}; render(); }}, "+ Angebot eintragen")));
+  return box;
+}
+function offerCard(o, f, t) {
+  const perNight = o.price && o.nights ? o.price / o.nights : null;
+  const votes = o.votes || {};
+  const ids = Object.keys(votes);
+  const myVote = state.me ? votes[state.me] || 0 : 0;
+  const avg = ids.length ? (ids.reduce((s, k) => s + votes[k], 0) / ids.length) : null;
+  const card = el("article", {class:"offer"},
+    el("div", {class:"offer-top"},
+      el("div", {}, el("h3", {text:o.hotel || "Hotel ohne Namen"}), el("div", {class:"sub", text:[o.place, o.provider, o.dates].filter(Boolean).join(" · ")})),
+      el("div", {class:"price num"}, el("div", {class:"big", text:eur(o.price)}), el("div", {class:"sub", text: perNight ? eur(perNight) + " / Nacht" : ""}))),
+    el("div", {class:"chips"}, ...f.chips.map(([v, txt]) => el("span", {class:"chip", "data-v":v, text:txt}))),
+    el("div", {class:"votes"},
+      el("span", {class:"fit", text:"Passt zu euch: " + f.score + "/" + f.max}),
+      state.me && state.canWrite ? el("span", {class:"stars", "aria-label":"Deine Bewertung"}, el("span", {class:"lbl", text:"Deine Wertung "}),
+        ...[1,2,3,4,5].map(n => el("button", {type:"button", "data-on": n <= myVote ? "1" : "0", "aria-label": n + " Sterne", onclick: async () => {
+          const nv = {...votes, [state.me]: n}; await save("options", o.id, {...strip(o), votes: nv}); }}, "★"))) : null,
+      el("span", {class:"sub", id:"who-" + o.id, text: avg ? "Ø " + avg.toFixed(1).replace(".", ",") + " ★ (" + ids.length + ")" : "noch keine Wertung"})),
+    o.notes ? el("div", {class:"sub", text:o.notes}) : null,
+    el("div", {class:"row"},
+      o.link ? el("a", {href:o.link, target:"_blank", rel:"noopener", text:"Angebot öffnen ↗"}) : null,
+      state.canWrite ? el("button", {class:"btn small ghost", onclick:() => { state.editing = {kind:"offer", data:o}; render(); }}, "Bearbeiten") : null));
+  if (ids.length && state.user) state.user.profiles(ids).then(ps => {
+    const w = $("#who-" + o.id); if (!w) return;
+    w.textContent = ids.map(k => ((ps[k] && ps[k].isMe) ? "Du" : (ps[k] && ps[k].name) || "Jemand") + " " + votes[k] + "★").join(" · ");
+  });
+  return card;
+}
+const strip = o => { const c = {...o}; delete c.id; return c; };
+function offerForm(o, t) {
+  const f = el("form", {class:"panel"},
+    el("h3", {class:"full", text: o.id ? "Angebot bearbeiten" : "Neues Angebot für " + t.name}),
+    field("Hotel", "hotel", o.hotel, "text", {full:true}),
+    field("Ort / Insel", "place", o.place), field("Anbieter / Reisebüro", "provider", o.provider, "text", {ph:"z. B. TUI über Euro Lloyd"}),
+    field("Reisedaten", "dates", o.dates, "text", {ph:"20.05.–31.05."}), field("Nächte", "nights", o.nights, "number"),
+    field("Gesamtpreis (€)", "price", o.price, "number"), field("Flugzeit (h)", "flightH", o.flightH, "number", {step:"0.1"}),
+    select("Verpflegung", "board", o.board, BOARD), select("Fitness", "gym", o.gym, GYM),
+    select("Angebot für Lars", "kids", o.kids, {0:KIDS[0], 1:KIDS[1], 2:KIDS[2], 3:KIDS[3]}),
+    el("label", {class:"check"}, el("input", {type:"checkbox", id:"f-familyRoom", name:"familyRoom", checked: o.familyRoom ? true : null}), "Familienzimmer mit eigenem Raum"),
+    field("Link", "link", o.link, "url", {full:true}),
+    el("label", {class:"full"}, "Notizen", el("textarea", {id:"f-onotes", name:"notes", rows:"2"}, o.notes || "")),
+    el("div", {class:"row full"}, el("button", {class:"btn", type:"submit"}, "Speichern"), el("button", {class:"btn ghost", type:"button", onclick:() => { state.editing = null; render(); }}, "Abbrechen"),
+      o.id ? el("button", {class:"btn danger", type:"button", onclick:async () => { await remove("options", o.id); state.editing = null; render(); }}, "Löschen") : null));
+  f.addEventListener("submit", async e => {
+    e.preventDefault(); const fd = new FormData(f); const n = k => fd.get(k) === "" ? null : Number(fd.get(k));
+    const data = {...strip(o), tripId: t.id, hotel: fd.get("hotel"), place: fd.get("place"), provider: fd.get("provider"), dates: fd.get("dates"), nights: n("nights"), price: n("price"), flightH: n("flightH"), board: fd.get("board"), gym: fd.get("gym"), kids: n("kids"), familyRoom: fd.get("familyRoom") === "on", link: fd.get("link"), notes: fd.get("notes"), votes: o.votes || {}};
+    if (!o.id) { data.createdBy = state.me; data.createdAt = new Date().toISOString(); }
+    if (await save("options", o.id || newId("o"), data)) { state.editing = null; render(); }
+  });
+  return f;
+}
+
+function renderMilestones() {
+  const box = el("div", {class:"offers"});
+  const items = [...state.milestones].sort((a, b) => (a.done - b.done) || (a.date || "9").localeCompare(b.date || "9"));
+  const name = id => (state.trips.find(t => t.id === id) || {}).name || "";
+  box.append(el("p", {class:"sub"}, "Offene Fristen erscheinen auch in Simons Morgenbriefing."));
+  if (!items.length) box.append(el("div", {class:"empty"}, "Noch keine Fristen. Typisch: Frühbucher-Ende, Anzahlung, Restzahlung, kostenlose Stornierung."));
+  else {
+    const list = el("div", {class:"list"});
+    for (const m of items) {
+      const d = m.date ? daysUntil(m.date) : null;
+      list.append(el("div", {class:"item", "data-done": m.done ? "1" : "0", "data-due": !m.done && d != null ? (d < 0 ? "over" : d <= 14 ? "soon" : null) : null},
+        el("input", {type:"checkbox", id:"m-" + m.id, "aria-label":"Erledigt", checked: m.done ? true : null, disabled: state.canWrite ? null : true, onchange: async e => { await save("milestones", m.id, {...strip(m), done: e.target.checked}); }}),
+        el("div", {}, el("div", {class:"t", text:m.title}), el("div", {class:"sub", text:[name(m.tripId), m.note].filter(Boolean).join(" · ")})),
+        el("div", {class:"date num", text: m.date ? fmtD(m.date) : "offen"})));
+    }
+    box.append(list);
+  }
+  if (state.canWrite) {
+    const f = el("form", {class:"panel"},
+      el("h3", {class:"full", text:"Frist hinzufügen"}),
+      field("Was", "mtitle", "", "text", {full:true, ph:"z. B. Frühbucher-Rabatt endet"}),
+      field("Datum", "mdate", "", "date"),
+      (() => { const s = el("select", {id:"f-mtrip", name:"mtrip"}, ...tripsSorted().map(t => el("option", {value:t.id, text:t.name}))); return el("label", {}, "Reise", s); })(),
+      field("Notiz", "mnote", "", "text", {full:true}),
+      el("div", {class:"row full"}, el("button", {class:"btn", type:"submit"}, "Frist speichern")));
+    f.addEventListener("submit", async e => { e.preventDefault(); const fd = new FormData(f); if (!fd.get("mtitle")) return;
+      if (await save("milestones", newId("m"), {title: fd.get("mtitle"), date: fd.get("mdate") || null, tripId: fd.get("mtrip"), note: fd.get("mnote"), done:false})) f.reset(); });
+    box.append(f);
+  }
+  return box;
+}
+
+function renderHistory() {
+  const box = el("div", {class:"offers"});
+  box.append(el("p", {class:"sub"}, "Eure bisherigen Familienurlaube als Maßstab für Preis, Dauer und Buchungszeitpunkt."));
+  const rows = [...state.history].sort((a, b) => (b.year || 0) - (a.year || 0));
+  if (!rows.length) { box.append(el("div", {class:"empty"}, "Noch kein Rückblick eingetragen.")); return box; }
+  const tb = el("tbody");
+  for (const h of rows) tb.append(el("tr", {},
+    el("td", {class:"num"}, el("b", {text:String(h.year)}), el("div", {class:"sub", text:h.season || ""})),
+    el("td", {}, el("b", {text:h.hotel || ""}), el("div", {class:"sub", text:h.place || ""})),
+    el("td", {class:"num", text:(h.nights ? h.nights + " N" : "") + (h.board ? " · " + (BOARD[h.board] || h.board) : "")}),
+    el("td", {class:"r num"}, el("b", {text:eur(h.price)}), el("div", {class:"sub", text: h.price && h.nights ? eur(h.price / h.nights) + "/N" : ""})),
+    el("td", {}, el("div", {text:h.provider || ""}), el("div", {class:"sub", text:h.bookedAt ? "gebucht " + h.bookedAt : ""})),
+    el("td", {class:"sub", text:h.verdict || ""})));
+  box.append(el("div", {class:"hist"}, el("table", {}, el("thead", {}, el("tr", {}, ...["Jahr","Hotel","Dauer","Preis","Gebucht","Fazit"].map((x, i) => el("th", {class: i === 3 ? "r" : null, text:x})))), tb)));
+  return box;
+}
+
+/* ---------- routing ---------- */
+const VIEWS = ["reisen", "vergleich", "fristen", "rueckblick"];
+function go(v) { state.view = v; state.editing = null; if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v); render(); }
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) go(b.dataset.view); });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (VIEWS.includes(h)) { state.view = h; render(); } });
+{ const h = location.hash.slice(1); if (VIEWS.includes(h)) state.view = h; }
+render();
+
+/* ---------- boot ---------- */
+(async () => {
+  if (!window.claude || !window.claude.use) { setStatus("Diese Seite braucht claude.ai, um eure Daten zu laden.", "warn"); return; }
+  const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+  state.db = db; state.user = user;
+  if (user) { state.me = await user.id(); const cw = await user.can("data.write"); if (cw === false) state.canWrite = false; }
+  if (!db) { state.canWrite = false; setStatus("Eure Daten sind gerade nicht erreichbar. Bitte angemeldet in claude.ai öffnen.", "warn"); render(); return; }
+  const timer = setTimeout(() => setStatus("Die Daten lassen sich gerade nicht laden. Die Anzeige kann veraltet sein.", "warn"), 10000);
+  for (const c of ["trips", "options", "milestones", "history"]) {
+    db.collection(c).onSnapshot(snap => {
+      state[c] = snap.docs.map(d => ({id: d.id, ...d.data()}));
+      state.loaded[c] = true;
+      if (!snap.metadata.fromCache) { clearTimeout(timer); if ($("#status").textContent.startsWith("Die Daten lassen")) setStatus(""); }
+      if (!state.editing) render();
+    }, err => { clearTimeout(timer); setStatus("Verbindung zu den Daten unterbrochen (" + err.code + "). Seite neu öffnen.", "warn"); });
+  }
+})();
+})();
+</script>
+
+</body></html>

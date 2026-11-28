@@ -1,0 +1,41 @@
+[
+  {
+    "id": "h-2024",
+    "board": "HP",
+    "bookedAt": "07.03.2024 (8 Monate vorher)",
+    "hotel": "Roca Nivaria Gran Hotel (Adrian Hoteles)",
+    "nights": 14,
+    "place": "Playa Paraíso, Teneriffa",
+    "price": 3980,
+    "provider": "Euro Lloyd Sindelfingen · DERTOUR, Condor",
+    "season": "Herbst (11.–25.11.)",
+    "verdict": "Lars als Baby kostenlos. 2025 als Referenzhotel genannt.",
+    "year": 2024
+  },
+  {
+    "id": "h-2025",
+    "board": null,
+    "bookedAt": "ca. 13.02.2025 (4 Monate vorher)",
+    "hotel": "Riu Palace Oasis",
+    "nights": 10,
+    "place": "Maspalomas, Gran Canaria",
+    "price": 4004,
+    "provider": "Euro Lloyd Sindelfingen · TUI",
+    "season": "Juni",
+    "verdict": "Sport super. Preis = Angebot inkl. Rabattcode; MyTUI-App gab weitere 50 € Rabatt.",
+    "year": 2025
+  },
+  {
+    "id": "h-2026",
+    "board": "AI",
+    "bookedAt": "Anfang Okt. 2025 (7,5 Monate vorher)",
+    "hotel": "Riu Buenavista",
+    "nights": 12,
+    "place": "Teneriffa",
+    "price": 5482,
+    "provider": "LCC Limburg (Kristin) · TUI",
+    "season": "Pfingsten (23.05.–04.06.)",
+    "verdict": "Familienzimmer, Lars zahlt Kinderpreis (1.422 €). Flugausfall, Entschädigung über Fairplane.",
+    "year": 2026
+  }
+]
