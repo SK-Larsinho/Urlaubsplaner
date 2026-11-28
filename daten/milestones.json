@@ -1,5 +1,13 @@
 [
   {
+    "id": "m-p0",
+    "date": "2026-12-15",
+    "done": false,
+    "note": "Favorit derzeit Riu Oliva Beach. Keine Optionen laufen.",
+    "title": "Entscheidung Pfingsten 2027 treffen",
+    "tripId": "pfingsten-2027"
+  },
+  {
     "id": "m-h1",
     "date": "2027-03-31",
     "done": false,
@@ -25,10 +33,10 @@
   },
   {
     "id": "m-p3",
-    "date": null,
+    "date": "2027-01-31",
     "done": false,
-    "note": "",
-    "title": "Frühbucher-Ende der Angebote prüfen und hier eintragen",
+    "note": "Laut Stand 28.11.2026 gilt Frühbucher bis 31.01.2027. Bei den einzelnen Angeboten prüfen.",
+    "title": "Frühbucher-Ende: bis dahin gebucht haben",
     "tripId": "pfingsten-2027"
   },
   {

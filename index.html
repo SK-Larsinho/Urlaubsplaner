@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b6e7f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Urlaub">
+<title>Urlaubsplaner Kristen</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <div class="lbl">Simon · Regina · Lars</div>
+      <h1>Urlaubsplaner Kristen</h1>
+      <p class="sub">Reisen planen, Angebote vergleichen, Fristen im Blick.</p>
+    </div>
+    <div id="who" class="who"></div>
+  </header>
+  <nav id="nav" aria-label="Bereiche">
+    <button data-view="reisen">Reisen</button>
+    <button data-view="vergleich">Vergleich</button>
+    <button data-view="fristen">Fristen</button>
+    <button data-view="rueckblick">Rückblick</button>
+  </nav>
+  <div id="status" class="note" hidden></div>
+  <main id="view"><div class="empty">Lade eure Reisen …</div></main>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

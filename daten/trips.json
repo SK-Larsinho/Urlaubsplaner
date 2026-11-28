@@ -8,7 +8,9 @@
     "nightsMin": 7,
     "notes": "Ferien BW 02.–06.11. Gleiche Kriterien, Budget ca. 2.000 €.",
     "start": "2027-10-30",
-    "status": "ideen"
+    "status": "ideen",
+    "larsAge": 4,
+    "favorite": null
   },
   {
     "id": "pfingsten-2027",
@@ -19,6 +21,8 @@
     "nightsMin": 10,
     "notes": "Ferien BW 18.–29.05. Pauschal, gern übers Reisebüro. Schönes Hotel, HP oder AI, sehr kinderfreundlich, Gym mit Freihanteln im Hotel oder fußläufig (wie Maspalomas 2025). Budget wie 2025/2026.",
     "start": "2027-05-15",
-    "status": "ideen"
+    "status": "angebote",
+    "favorite": "o-sl-riu-oliva-fra",
+    "larsAge": 3
   }
 ]
